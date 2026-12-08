@@ -19,7 +19,7 @@ AI Driven Fullstack Bootcamp รุ่นที่ 3
 | Version | วันที่ | รายการ |
 | --- | --- | --- |
 | 1.0 | 6 ธ.ค. 2569 | ฉบับเสนอขออนุมัติ |
-| 1.1 | 8 ธ.ค. 2569 | เพิ่มแหล่งความรู้ด้านความปลอดภัย คุณภาพ และ Domain Knowledge Pack (K04–K10, D01–D02); เพิ่ม Skill จาก ISTQB CTFL §4.3–4.5 และ §5.2; เพิ่ม FR-07.07–07.08, FR-08.06, FR-09.06, FR-12.08, BR-51–53 และขยายชุดประเมินในหัวข้อ 11.1 |
+| 1.1 | 8 ธ.ค. 2569 | เพิ่มแหล่งความรู้ด้านความปลอดภัย คุณภาพ และ Domain Knowledge Pack (K04–K11, D01–D02) พร้อมตารางเกณฑ์การคัดเลือก (FR-07.03); เพิ่ม Skill จาก ISTQB CTFL §4.3–4.5, §5.2 และ CTAL-TA §3.1.2; เพิ่ม FR-07.07–07.08, FR-08.06, FR-09.06, FR-12.08, BR-51–53 และขยายชุดประเมินในหัวข้อ 11.1 |
 
 ## Executive Summary
 
@@ -318,7 +318,7 @@ P1: FR-14.07 วิเคราะห์ Bug History เพื่อเสนอ
 | --- | --- |
 | การประเมินแหล่งความรู้ | พิจารณาความน่าเชื่อถือ ความถูกต้อง ความเกี่ยวข้อง การตรวจสอบได้ ความทันสมัย ที่มา<br>และความเหมาะสม; ผู้ดูแลอนุมัติและเก็บ Version |
 | เทคนิคการทดสอบเริ่มต้น | Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing,<br>State Transition Testing; ระบุเงื่อนไขใช้ ขั้นตอน และ Output |
-| เทคนิคเพิ่มเติม (v1.1) | P0: Error Guessing และ Checklist-based Testing (K01 §4.4), Acceptance Criteria/ATDD<br>(K01 §4.5), Risk-based Prioritization (K01 §5.2), Security Test Design (K04–K06);<br>P2: Statement/Branch Coverage (K01 §4.3) ใช้เมื่อเปิด Sandbox ตาม FR-19 เท่านั้น |
+| เทคนิคเพิ่มเติม (v1.1) | P0: Error Guessing และ Checklist-based Testing (K01 §4.4), Acceptance Criteria/ATDD<br>(K01 §4.5), Risk-based Prioritization (K01 §5.2), Security Test Design (K08 ASVS Level 1 เป็นหลัก ร่วมกับ K04, K06);<br>P1: Combinatorial/Pairwise Testing (K11 §3.1.2) สำหรับค่าตั้งค่าหลายตัวที่ต้องทดสอบร่วมกัน;<br>P2: Statement/Branch Coverage (K01 §4.3) ใช้เมื่อเปิด Sandbox ตาม FR-19 เท่านั้น |
 | Priority ของ Test Case | คำนวณจากโอกาสเกิด × ผลกระทบ ตาม Skill Risk-based Prioritization และแสดง<br>เหตุผลประกอบ ไม่กำหนดเองโดยไม่มีที่มา |
 | การค้นหาความรู้ | Metadata (Domain/Feature/Tags) + Rule-based Selection + Claude<br>Assessment; ใช้เฉพาะ Version ที่อนุมัติ |
 | Applicability | พิจารณาความตรงกับ Requirement, Business Rule, Feature, Preconditions,<br>Technology, Risk/Environment; Conflict และข้อมูลขาดห้ามใช้ตรง ๆ |
@@ -342,15 +342,19 @@ AI สร้างขึ้นโดยไม่มีหลักฐาน
 [K04] OWASP Top 10 for LLM Applications 2025 — ใช้ป้องกัน AI ของระบบจาก Prompt Injection ที่แฝงมาใน
 คำอธิบายธุรกิจ เอกสาร Requirement หรือไฟล์ที่ผู้ใช้อัปโหลด และใช้ออกแบบการทดสอบความปลอดภัยของ AI Gateway
 
-[K05] OWASP Top 10:2025 — ใช้เป็นรายการความเสี่ยงหลักของ Web Application เมื่อ AI เสนอ Security Test Case
+[K05] OWASP Top 10:2025 — ใช้จัดหมวดความเสี่ยงของ Security Test Case และสื่อสารกับผู้ใช้ ไม่ใช้เป็นขั้นตอนทดสอบ
 
 [K06] OWASP Web Security Testing Guide (WSTG) v4.2 — ใช้เป็นขั้นตอนทดสอบความปลอดภัยรายหัวข้อ ซึ่ง Skill
-Security Test Design อ้างอิง
+Security Test Design อ้างอิง ฉบับ v4.2 ออกปี 2020 ผู้ดูแลต้องตรวจซ้ำเมื่อ v5 เผยแพร่
 
 [K07] CWE Top 25 (2025) — ใช้จัดประเภทจุดอ่อนเมื่อวิเคราะห์ความเสี่ยงของโค้ดใน Sandbox (P2)
 
-ด้านคุณภาพที่ไม่ใช่ฟังก์ชัน (P1): [K08] ISO/IEC 25010:2023 ใช้เป็นรายการตรวจลักษณะคุณภาพ เพื่อให้ AI ถาม
-เรื่องประสิทธิภาพ การใช้งาน และความปลอดภัยด้วย, [K09] WCAG 2.2 ใช้สร้าง Test Case ด้านการเข้าถึง และ
+[K08] OWASP ASVS 5.0.0 Level 1 — ใช้เป็นข้อกำหนดความปลอดภัยที่ทดสอบได้ทีละข้อ แต่ละ Security Test Case
+อ้างรหัสข้อกำหนด ASVS ที่ใช้
+
+[K11] ISTQB CTAL-TA v4.0 §3.1.2 — ใช้ออกแบบ Combinatorial/Pairwise Testing ซึ่ง CTFL ไม่ครอบคลุม (P1)
+
+ด้านคุณภาพที่ไม่ใช่ฟังก์ชัน (P1): [K09] WCAG 2.2 ใช้สร้าง Test Case ด้านการเข้าถึง และ
 [K10] พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) ใช้สร้าง Test Case เรื่องความยินยอมและการลบข้อมูล
 
 ### Domain Knowledge Pack
@@ -366,6 +370,28 @@ Knowledge Pack ที่ผู้ดูแลจัดทำและอนุ�
 
 Domain Pack ใช้กำหนดสิ่งที่ควรทดสอบและคำถามที่ต้องถาม แต่ไม่ใช้เป็น Expected Result แทน Requirement
 (BR-36, BR-51) ส่วน Playwright Best Practices ใช้กับการสร้าง Script ใน P1 เท่านั้น (ลิงก์ทั้งหมดอยู่ในหัวข้อ 12.2)
+
+### เกณฑ์และผลการคัดเลือกแหล่งความรู้ (FR-07.03)
+
+ประเมินตามหลักเกณฑ์ในหัวข้อ 4.1 โดยเน้น 3 ข้อ: ผู้เผยแพร่น่าเชื่อถือ, ตรวจสอบฉบับและหมวดได้ และเข้าถึงเนื้อหาได้
+โดยไม่ติดสิทธิ์ (✓ ผ่าน, △ ผ่านบางส่วน, ✗ ไม่ผ่าน)
+
+| แหล่ง | ผู้เผยแพร่ | ตรวจสอบฉบับ/หมวด | เข้าถึงได้ | ผล | เหตุผล |
+| --- | --- | --- | --- | --- | --- |
+| ISTQB CTFL v4.0.1 | ISTQB | ✓ | ✓ | เลือก K01 | พื้นฐานเทคนิคออกแบบ Test Case |
+| ISTQB CTAL-TA v4.0 | ISTQB | ✓ §3.1.2 | ✓ | เลือก K11 (P1) | มี Combinatorial/Pairwise ซึ่ง CTFL ไม่มี |
+| OWASP ASVS 5.0.0 | OWASP | ✓ รหัสข้อกำหนด | ✓ | เลือก K08 | ข้อกำหนดทดสอบได้ทีละข้อ ใช้ Level 1 ให้พอดีขอบเขต |
+| OWASP Top 10:2025 | OWASP | ✓ | ✓ | เลือก K05 | ใช้จัดหมวดและสื่อสาร ไม่ได้เขียนมาเป็นขั้นตอนทดสอบ |
+| OWASP Top 10 for LLM 2025 | OWASP | ✓ | ✓ | เลือก K04 | ตรงกับ Prompt Injection ใน Threat Model (7.3) |
+| OWASP WSTG v4.2 | OWASP | ✓ | ✓ | เลือก K06 | ขั้นตอนทดสอบรายหัวข้อ; △ ความทันสมัย ตรวจซ้ำเมื่อ v5 ออก |
+| CWE Top 25 (2025) | MITRE | ✓ | ✓ | เลือก K07 (P2) | จัดประเภทจุดอ่อนในโค้ด |
+| WCAG 2.2 | W3C | ✓ | ✓ | เลือก K09 (P1) | มาตรฐานการเข้าถึงฉบับล่าสุด |
+| พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล 2562 | สคส. | ✓ | ✓ | เลือก K10 (P1) | กฎหมายที่ใช้บังคับกับระบบในไทย |
+| ISO/IEC 25010:2023 | ISO | ✓ | ✗ ต้องซื้อ | ไม่เลือก | เข้าถึงเนื้อหาเต็มไม่ได้ จึงตรวจสอบการอ้างอิงไม่ได้ |
+| MITRE ATLAS | MITRE | ✓ | ✓ | ไม่เลือก | เน้นการโจมตีโมเดล ML เชิงลึก เกินขอบเขต |
+| PTES / OSSTMM | ชุมชน / ISECOM | △ | △ | ไม่เลือก | วิธีเจาะระบบเต็มรูปแบบ เกินขอบเขตและเสี่ยงขัด BR-52 |
+| GDPR | สหภาพยุโรป | ✓ | ✓ | ไม่เลือก | ไม่ใช้บังคับกับระบบเป้าหมายในไทย |
+| ความรู้ทั่วไปของโมเดล | — | ✗ | — | ไม่เลือก | อ้างอิงไม่ได้ ขัด BR-28 และ BR-36 |
 
 ### การคัดเลือกและแปลงความรู้เป็น Skill
 
@@ -717,11 +743,13 @@ OWASP Cheat Sheet Series — https://cheatsheetseries.owasp.org/
 
 [K07] CWE Top 25 Most Dangerous Software Weaknesses (2025) — https://cwe.mitre.org/top25/
 
-[K08] ISO/IEC 25010:2023 Product quality model — https://www.iso.org/standard/78176.html
+[K08] OWASP ASVS 5.0.0 — https://owasp.org/www-project-application-security-verification-standard/
 
 [K09] WCAG 2.2 (W3C Recommendation) — https://www.w3.org/TR/WCAG22/
 
 [K10] พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 — https://www.pdpc.or.th/
+
+[K11] ISTQB CTAL-TA Syllabus v4.0 (2025), §3.1.2 — https://www.istqb.org/certifications/istqb-certified-tester-advanced-level
 
 [D01–D02] Domain Knowledge Pack — จัดทำโดยผู้ดูแลระบบ แต่ละรายการระบุแหล่งที่มาของตนเอง
 Playwright Best Practices (P1) — https://playwright.dev/docs/best-practices
