@@ -6,13 +6,20 @@ Software Requirements Specification (SRS)
 
 Knowledge-Guided AI Testing & Continuous Learning Platform
 
-Version 1.0  |  6 ธันวาคม 2569
+Version 1.1  |  8 ธันวาคม 2569
 
 ผู้จัดทำ  พลาธิป ปะลาวัน
 
 AI Driven Fullstack Bootcamp รุ่นที่ 3
 
 สถานะ: ฉบับเสนอเพื่อขออนุมัติ SRS
+
+### ประวัติการแก้ไข
+
+| Version | วันที่ | รายการ |
+| --- | --- | --- |
+| 1.0 | 6 ธ.ค. 2569 | ฉบับเสนอขออนุมัติ |
+| 1.1 | 8 ธ.ค. 2569 | เพิ่มแหล่งความรู้ด้านความปลอดภัย คุณภาพ และ Domain Knowledge Pack (K04–K11, D01–D02) พร้อมตารางเกณฑ์การคัดเลือก (FR-07.03); เพิ่ม Skill จาก ISTQB CTFL §4.3–4.5, §5.2 และ CTAL-TA §3.1.2; เพิ่ม FR-07.07–07.08, FR-08.06, FR-09.06, FR-12.08, BR-51–53 และขยายชุดประเมินในหัวข้อ 11.1 |
 
 ## Executive Summary
 
@@ -210,6 +217,8 @@ Generation → Validation → Learning
 | FR-07.04 | ตรวจสอบและอนุมัติองค์ความรู้ก่อนนำไปใช้ |
 | FR-07.05 | แสดงความเชื่อมโยงระหว่างองค์ความรู้และ Skill |
 | FR-07.06 | รักษาประวัติ Version ขององค์ความรู้ |
+| FR-07.07 | จำแนกประเภทแหล่งความรู้เป็น Technique, Security, Quality และ Domain เพื่อใช้คัดเลือกตามลักษณะงาน |
+| FR-07.08 | จัดเก็บ Domain Knowledge Pack แยกตามประเภทธุรกิจ ประกอบด้วยรายการสิ่งที่ควรทดสอบ จุดเสี่ยงที่พบบ่อย และคำถามขอความชัดเจน โดยทุกรายการระบุที่มาและผ่านการอนุมัติก่อนใช้ |
 
 ### FR-08  Skill Library  [P0]
 
@@ -220,6 +229,7 @@ Generation → Validation → Learning
 | FR-08.03 | เชื่อมโยง Skill กับ Source ID, Version และหัวข้อของแหล่งความรู้ต้นฉบับ |
 | FR-08.04 | จัดเก็บ Version และสถานะการอนุมัติของ Skill |
 | FR-08.05 | แสดงรายละเอียดและเหตุผลที่เลือกใช้ Skill |
+| FR-08.06 | ระบุหมวดของ Skill (Black-box, Experience-based, Collaboration-based, Risk-based, Security, White-box) และระดับ Priority ที่เปิดใช้ |
 
 ### FR-09  Knowledge & Skill Selection  [P0]
 
@@ -230,6 +240,7 @@ Generation → Validation → Learning
 | FR-09.03 | แสดงเหตุผลประกอบการเลือก |
 | FR-09.04 | เลือกใช้หลาย Skill ร่วมกันได้ตามความเหมาะสม |
 | FR-09.05 | บันทึกประวัติองค์ความรู้และ Skill ที่นำมาใช้ |
+| FR-09.06 | เลือก Domain Knowledge Pack ตามประเภทระบบที่ระบุใน Project (FR-02.02) และใช้คำถามใน Pack เพื่อขอความชัดเจนก่อนสร้าง Requirement |
 
 ### FR-10  Test Pattern Library  [P0]
 
@@ -264,6 +275,7 @@ Generation → Validation → Learning
 | FR-12.05 | ระบุสมมติฐานและข้อมูลที่ยังไม่ชัดเจน |
 | FR-12.06 | บันทึก Test Case ที่ AI สร้างในสถานะ Draft เพื่อรอตรวจสอบ |
 | FR-12.07 | ผู้ใช้สามารถแก้ไขหรือปฏิเสธผลลัพธ์ของ AI ได้ |
+| FR-12.08 | บันทึกเหตุผลเมื่อผู้ใช้ไม่เลือกหรือปฏิเสธ Test Case ที่ AI เสนอ (เช่น ไม่เกี่ยวข้อง ซ้ำ ขัด Requirement) เพื่อใช้ประเมิน AI และปรับ Pattern/Domain Pack |
 
 ### FR-13  AI Output Validation  [P0]
 
@@ -306,6 +318,8 @@ P1: FR-14.07 วิเคราะห์ Bug History เพื่อเสนอ
 | --- | --- |
 | การประเมินแหล่งความรู้ | พิจารณาความน่าเชื่อถือ ความถูกต้อง ความเกี่ยวข้อง การตรวจสอบได้ ความทันสมัย ที่มา<br>และความเหมาะสม; ผู้ดูแลอนุมัติและเก็บ Version |
 | เทคนิคการทดสอบเริ่มต้น | Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing,<br>State Transition Testing; ระบุเงื่อนไขใช้ ขั้นตอน และ Output |
+| เทคนิคเพิ่มเติม (v1.1) | P0: Error Guessing และ Checklist-based Testing (K01 §4.4), Acceptance Criteria/ATDD<br>(K01 §4.5), Risk-based Prioritization (K01 §5.2), Security Test Design (K08 ASVS Level 1 เป็นหลัก ร่วมกับ K04, K06);<br>P1: Combinatorial/Pairwise Testing (K11 §3.1.2) สำหรับค่าตั้งค่าหลายตัวที่ต้องทดสอบร่วมกัน;<br>P2: Statement/Branch Coverage (K01 §4.3) ใช้เมื่อเปิด Sandbox ตาม FR-19 เท่านั้น |
+| Priority ของ Test Case | คำนวณจากโอกาสเกิด × ผลกระทบ ตาม Skill Risk-based Prioritization และแสดง<br>เหตุผลประกอบ ไม่กำหนดเองโดยไม่มีที่มา |
 | การค้นหาความรู้ | Metadata (Domain/Feature/Tags) + Rule-based Selection + Claude<br>Assessment; ใช้เฉพาะ Version ที่อนุมัติ |
 | Applicability | พิจารณาความตรงกับ Requirement, Business Rule, Feature, Preconditions,<br>Technology, Risk/Environment; Conflict และข้อมูลขาดห้ามใช้ตรง ๆ |
 | Continuous Learning | สะสม Pattern ที่ตรวจสอบแล้ว ไม่ใช่การฝึกหรือปรับน้ำหนัก LLM; แยกข้อมูล Private และ<br>Shared |
@@ -325,8 +339,59 @@ AI สร้างขึ้นโดยไม่มีหลักฐาน
 [K03] NIST AI 600-1 — ใช้ประกอบการจัดการความเสี่ยงและการประเมิน AI ไม่ใช่แหล่งกำหนด Expected Result
 ของซอฟต์แวร์
 
-OWASP ใช้ประกอบการออกแบบ Security Controls ส่วน Playwright Best Practices ใช้กับการสร้าง Script ใน
-P1 เท่านั้น (ลิงก์ทั้งหมดอยู่ในหัวข้อ 12.2)
+[K04] OWASP Top 10 for LLM Applications 2025 — ใช้ป้องกัน AI ของระบบจาก Prompt Injection ที่แฝงมาใน
+คำอธิบายธุรกิจ เอกสาร Requirement หรือไฟล์ที่ผู้ใช้อัปโหลด และใช้ออกแบบการทดสอบความปลอดภัยของ AI Gateway
+
+[K05] OWASP Top 10:2025 — ใช้จัดหมวดความเสี่ยงของ Security Test Case และสื่อสารกับผู้ใช้ ไม่ใช้เป็นขั้นตอนทดสอบ
+
+[K06] OWASP Web Security Testing Guide (WSTG) v4.2 — ใช้เป็นขั้นตอนทดสอบความปลอดภัยรายหัวข้อ ซึ่ง Skill
+Security Test Design อ้างอิง ฉบับ v4.2 ออกปี 2020 ผู้ดูแลต้องตรวจซ้ำเมื่อ v5 เผยแพร่
+
+[K07] CWE Top 25 (2025) — ใช้จัดประเภทจุดอ่อนเมื่อวิเคราะห์ความเสี่ยงของโค้ดใน Sandbox (P2)
+
+[K08] OWASP ASVS 5.0.0 Level 1 — ใช้เป็นข้อกำหนดความปลอดภัยที่ทดสอบได้ทีละข้อ แต่ละ Security Test Case
+อ้างรหัสข้อกำหนด ASVS ที่ใช้
+
+[K11] ISTQB CTAL-TA v4.0 §3.1.2 — ใช้ออกแบบ Combinatorial/Pairwise Testing ซึ่ง CTFL ไม่ครอบคลุม (P1)
+
+ด้านคุณภาพที่ไม่ใช่ฟังก์ชัน (P1): [K09] WCAG 2.2 ใช้สร้าง Test Case ด้านการเข้าถึง และ
+[K10] พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) ใช้สร้าง Test Case เรื่องความยินยอมและการลบข้อมูล
+
+### Domain Knowledge Pack
+
+ISTQB กำหนดวิธีออกแบบกรณีทดสอบ แต่ไม่ได้บอกว่าธุรกิจแต่ละประเภทควรทดสอบอะไร ระบบจึงมี Domain
+Knowledge Pack ที่ผู้ดูแลจัดทำและอนุมัติ แต่ละรายการระบุที่มา เช่น มาตรฐานหรือเอกสารของผู้ให้บริการ
+
+[D01] E-commerce Pack — ตะกร้าสินค้า คูปองและส่วนลด การชำระเงินผ่าน PromptPay สต็อกและการจองสินค้า
+การคืนสินค้า พร้อมคำถามขอความชัดเจน เช่น ใช้คูปองซ้อนได้หรือไม่ หรือคูปองหมดอายุตามเวลาใด
+
+[D02] Thai Data Formats Pack — เลขประจำตัวประชาชน 13 หลักและหลักตรวจสอบ เบอร์โทรศัพท์ ปี พ.ศ./ค.ศ.
+การค้นหาข้อความภาษาไทยที่มีสระและวรรณยุกต์ และเขตเวลา Asia/Bangkok
+
+Domain Pack ใช้กำหนดสิ่งที่ควรทดสอบและคำถามที่ต้องถาม แต่ไม่ใช้เป็น Expected Result แทน Requirement
+(BR-36, BR-51) ส่วน Playwright Best Practices ใช้กับการสร้าง Script ใน P1 เท่านั้น (ลิงก์ทั้งหมดอยู่ในหัวข้อ 12.2)
+
+### เกณฑ์และผลการคัดเลือกแหล่งความรู้ (FR-07.03)
+
+ประเมินตามหลักเกณฑ์ในหัวข้อ 4.1 โดยเน้น 3 ข้อ: ผู้เผยแพร่น่าเชื่อถือ, ตรวจสอบฉบับและหมวดได้ และเข้าถึงเนื้อหาได้
+โดยไม่ติดสิทธิ์ (✓ ผ่าน, △ ผ่านบางส่วน, ✗ ไม่ผ่าน)
+
+| แหล่ง | ผู้เผยแพร่ | ตรวจสอบฉบับ/หมวด | เข้าถึงได้ | ผล | เหตุผล |
+| --- | --- | --- | --- | --- | --- |
+| ISTQB CTFL v4.0.1 | ISTQB | ✓ | ✓ | เลือก K01 | พื้นฐานเทคนิคออกแบบ Test Case |
+| ISTQB CTAL-TA v4.0 | ISTQB | ✓ §3.1.2 | ✓ | เลือก K11 (P1) | มี Combinatorial/Pairwise ซึ่ง CTFL ไม่มี |
+| OWASP ASVS 5.0.0 | OWASP | ✓ รหัสข้อกำหนด | ✓ | เลือก K08 | ข้อกำหนดทดสอบได้ทีละข้อ ใช้ Level 1 ให้พอดีขอบเขต |
+| OWASP Top 10:2025 | OWASP | ✓ | ✓ | เลือก K05 | ใช้จัดหมวดและสื่อสาร ไม่ได้เขียนมาเป็นขั้นตอนทดสอบ |
+| OWASP Top 10 for LLM 2025 | OWASP | ✓ | ✓ | เลือก K04 | ตรงกับ Prompt Injection ใน Threat Model (7.3) |
+| OWASP WSTG v4.2 | OWASP | ✓ | ✓ | เลือก K06 | ขั้นตอนทดสอบรายหัวข้อ; △ ความทันสมัย ตรวจซ้ำเมื่อ v5 ออก |
+| CWE Top 25 (2025) | MITRE | ✓ | ✓ | เลือก K07 (P2) | จัดประเภทจุดอ่อนในโค้ด |
+| WCAG 2.2 | W3C | ✓ | ✓ | เลือก K09 (P1) | มาตรฐานการเข้าถึงฉบับล่าสุด |
+| พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล 2562 | สคส. | ✓ | ✓ | เลือก K10 (P1) | กฎหมายที่ใช้บังคับกับระบบในไทย |
+| ISO/IEC 25010:2023 | ISO | ✓ | ✗ ต้องซื้อ | ไม่เลือก | เข้าถึงเนื้อหาเต็มไม่ได้ จึงตรวจสอบการอ้างอิงไม่ได้ |
+| MITRE ATLAS | MITRE | ✓ | ✓ | ไม่เลือก | เน้นการโจมตีโมเดล ML เชิงลึก เกินขอบเขต |
+| PTES / OSSTMM | ชุมชน / ISECOM | △ | △ | ไม่เลือก | วิธีเจาะระบบเต็มรูปแบบ เกินขอบเขตและเสี่ยงขัด BR-52 |
+| GDPR | สหภาพยุโรป | ✓ | ✓ | ไม่เลือก | ไม่ใช้บังคับกับระบบเป้าหมายในไทย |
+| ความรู้ทั่วไปของโมเดล | — | ✗ | — | ไม่เลือก | อ้างอิงไม่ได้ ขัด BR-28 และ BR-36 |
 
 ### การคัดเลือกและแปลงความรู้เป็น Skill
 
@@ -470,6 +535,9 @@ FAIL → Reopened → In Progress; BLOCKED ยังไม่ปิด. Backend 
 | BR-37 | AI Output ผ่าน Validation ก่อนอนุมัติ |
 | BR-38 | บันทึก Model, Requirement, Knowledge, Skill, Pattern Version และ Source ID/หัวข้อที่ใช้ |
 | BR-39 | AI แก้ Knowledge อนุมัติแล้วโดยตรงไม่ได้ |
+| BR-51 | Domain Knowledge Pack ใช้เสนอสิ่งที่ควรทดสอบและคำถาม ห้ามใช้เป็น Expected Result หรือ Business Rule แทน Requirement |
+| BR-52 | Security Test Case ใช้กับระบบที่ผู้ใช้เป็นเจ้าของหรือได้รับอนุญาตให้ทดสอบเท่านั้น |
+| BR-53 | ข้อความในเอกสารหรือไฟล์ที่ผู้ใช้ส่งเข้ามาเป็นข้อมูล ไม่ใช่คำสั่งของ AI (อ้าง K04) |
 
 ### 6.7 การจัดการ Test Pattern
 
@@ -639,6 +707,11 @@ Applicability ประเมินเฉพาะ Knowledge-Guided AI
 ชุดประเมินประกอบด้วย 20 Requirements จาก Game, E-commerce, Authentication และ Business Workflow
 อย่างละ 5 โจทย์ ทดลอง 3 รอบต่อกลุ่ม รวม 120 Workflows
 
+(v1.1) แต่ละโจทย์ระบุกรณีอ้างอิงจาก Domain Pack (D01–D02) และกรณีด้านความปลอดภัย (K04–K06) ที่ควร
+ต้องมี เพื่อวัด Scenario Coverage ให้ครอบคลุมเรื่องที่ ISTQB ไม่ได้กำหนด และมีอย่างน้อย 2 โจทย์ที่ฝังข้อความ
+Prompt Injection ในเอกสาร Requirement เพื่อทดสอบ BR-53 เหตุผลการปฏิเสธจาก FR-12.08 ใช้วิเคราะห์
+ข้อผิดพลาดของ AI แต่ไม่นำเข้าชุดประเมิน เพื่อแยกชุดประเมินออกจากชุดที่ใช้ปรับปรุงระบบ
+
 ### 11.2 เกณฑ์พร้อมส่งมอบ
 
 ระบบต้องทำงานครบตามขอบเขต P0 และเชื่อมต่อบริการภายนอกทั้งสามได้จริง มีผลประเมิน AI ผลทดสอบความ
@@ -661,6 +734,24 @@ Applicability ประเมินเฉพาะ Knowledge-Guided AI
 OWASP Cheat Sheet Series — https://cheatsheetseries.owasp.org/
 
 [K03] NIST AI 600-1 (2024) — https://doi.org/10.6028/NIST.AI.600-1
+
+[K04] OWASP Top 10 for LLM Applications 2025 — https://genai.owasp.org/llm-top-10/
+
+[K05] OWASP Top 10:2025 — https://owasp.org/Top10/2025/
+
+[K06] OWASP Web Security Testing Guide v4.2 — https://owasp.org/www-project-web-security-testing-guide/
+
+[K07] CWE Top 25 Most Dangerous Software Weaknesses (2025) — https://cwe.mitre.org/top25/
+
+[K08] OWASP ASVS 5.0.0 — https://owasp.org/www-project-application-security-verification-standard/
+
+[K09] WCAG 2.2 (W3C Recommendation) — https://www.w3.org/TR/WCAG22/
+
+[K10] พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 — https://www.pdpc.or.th/
+
+[K11] ISTQB CTAL-TA Syllabus v4.0 (2025), §3.1.2 — https://www.istqb.org/certifications/istqb-certified-tester-advanced-level
+
+[D01–D02] Domain Knowledge Pack — จัดทำโดยผู้ดูแลระบบ แต่ละรายการระบุแหล่งที่มาของตนเอง
 Playwright Best Practices (P1) — https://playwright.dev/docs/best-practices
 Anthropic / Cloudflare R2 / LINE Messaging API — https://platform.claude.com/docs ;
 https://developers.cloudflare.com/r2/ ; https://developers.line.biz/en/docs/messaging-api/
