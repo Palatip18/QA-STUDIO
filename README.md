@@ -4,7 +4,7 @@
 
 > **Status: design and specification phase (December 2026).** The SRS and the full UI design (23 screens, desktop, tablet and mobile) are done. Implementation has not started yet. Personal project for DevNest School, AI Driven Fullstack Bootcamp #3.
 
-[ภาษาไทย](#ภาษาไทย) · [SRS v1.1](docs/QA_STUDIO_SRS_v1.0.md) · [Figma design](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/)
+[ภาษาไทย](#ภาษาไทย) · [SRS v1.2](docs/QA_STUDIO_SRS_v1.0.md) · [Figma design](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/)
 
 ![AI proposes test cases grouped by requirement; the user selects them or asks for more](docs/images/ai-test-case-selection.png)
 
@@ -14,10 +14,11 @@ Generic AI chat can write test cases quickly, but it guesses business rules it w
 
 QA STUDIO constrains the model instead of trusting it:
 
-- **Requirements first.** The AI turns a business description into draft requirements and acceptance criteria. When something is missing, it asks rather than inventing a rule (BR-35). Test cases are generated only from approved requirements (BR-10).
+- **Start from a description, not a form.** You describe the business or feature; no project or requirement has to exist first. The AI separates what you said from its own assumptions, asks about the gaps, and proposes candidate test cases you can select, edit, delete or ask more of.
+- **Requirements before real test cases.** From the facts you confirmed, the AI builds draft requirements and acceptance criteria. It asks rather than inventing a rule (BR-35). Candidates become test cases only once the owner approves those requirements (BR-10, BR-59).
 - **Every case is traceable.** Each test case records the requirement version, the skill (technique) version and the source section it used, such as *ISTQB CTFL §4.2.2 Boundary Value Analysis*. Expected results must come from the requirement or its acceptance criteria, never from the model (BR-36).
 - **Humans approve.** AI output starts as a draft, passes automated validation, and waits for the project owner. The AI cannot approve its own work (BR-15).
-- **Learning without fine-tuning.** Approved test cases become reusable patterns. Before reuse, each pattern is assessed for fit as Reuse, Adapt, Exclude, Conflict or Needs Clarification.
+- **Learning without fine-tuning.** Approved test cases become reusable patterns, and what users select, edit and reject turns into improvement proposals. Nothing changes until someone with the right role approves it.
 
 ## Screens
 
@@ -35,18 +36,18 @@ All 23 screens, including login, test execution, bug tracking, the pattern libra
 
 ```mermaid
 flowchart LR
-    A[Business description] --> B[Draft requirements<br/>and clarifying questions]
-    B -->|Owner approves| C[Select knowledge<br/>and skills]
-    C --> D[Find patterns and<br/>assess applicability]
-    D --> E[Claude generates<br/>draft test cases]
-    E --> F[Validation:<br/>schema, citations,<br/>duplicates, conflicts]
+    A[Business description] --> B[Discovery: context, risks,<br/>clarifying questions]
+    B -->|User confirms facts| C[Select knowledge,<br/>skills and patterns]
+    C --> D[Candidate test cases]
+    D -->|User selects, edits,<br/>asks for more| E[Requirement Builder]
+    E -->|Owner approves| F[Draft test cases<br/>and validation]
     F -->|Owner approves| G[Manual test execution]
     G --> H[Bugs, retest, close]
     G --> I[Propose new pattern]
-    I -->|Approved| D
+    I -->|Approved| C
 ```
 
-The AI only uses knowledge an admin has reviewed and approved, and each source records its publisher, version, section and review date.
+The AI only uses approved knowledge, at five levels: general standards, business domain, feature, project-specific facts and verified test patterns. Each item is checked for fit before use, and when no domain pack matches, the AI falls back to general knowledge and asks more questions. Each source records its publisher, version, section and review date.
 
 | Type | Sources |
 | --- | --- |
@@ -60,7 +61,7 @@ Domain packs tell the AI *what* a kind of business usually needs tested and whic
 
 ## Measuring the AI
 
-Claude with a generic prompt is compared against Claude with QA STUDIO's knowledge, skills and patterns. Both use the same model, tasks and output schema. The evaluation set has 20 human-reviewed requirements across games, e-commerce, authentication and business workflows. Each is run three times per group, for 120 runs in total.
+An ablation study separates what each part adds: a plain prompt, then knowledge, then knowledge and skills, then the full system with patterns. All four groups use the same model, tasks and output schema. The evaluation set has 20 human-reviewed business descriptions across games, e-commerce, authentication and business workflows, each with a scripted answer key for the AI's questions. Each runs three times per group, 240 runs in total. Rule-based checks score every run, and an outside reviewer scores a blinded random sample. The bar: full system coverage at least 10 points above the plain prompt, with a 95% confidence interval above zero and no loss in correctness. Failures get reported too.
 
 | Metric | Target |
 | --- | --- |
@@ -70,6 +71,8 @@ Claude with a generic prompt is compared against Claude with QA STUDIO's knowled
 | Knowledge selection precision and recall | ≥ 85% each |
 | Pattern applicability accuracy | ≥ 85% |
 | Expected results with no supporting requirement | 0 |
+| Business rules with no user-confirmed fact | 0 |
+| Missing information the AI asks about | ≥ 80% |
 
 These are targets from the SRS. Results will be published here once the system is built.
 
@@ -90,30 +93,30 @@ These are targets from the SRS. Results will be published here once the system i
 
 - Role and project isolation are enforced in the backend. Admins cannot read private projects automatically.
 - Secrets stay on the server. Uploads are type- and size-checked and stored privately, with short-lived signed URLs.
-- The MVP does not accept or run external source code. A sandboxed code-analysis pipeline is planned for a later phase.
+- The MVP accepts no source code. Phase 1 adds static analysis of JavaScript/TypeScript uploads: hardened unzip, secret redaction and parsing only, with nothing installed, built or run. Running code is limited to a separate-account microVM sandbox in phase 2, and only after a security go/no-go gate.
 - AI requests have token and budget limits, and every AI call records the model, requirement, knowledge, skill and pattern versions it used.
 
 ## Roadmap
 
-- **P0 (MVP):** users and projects, requirements with versioning, test cases, manual execution, bugs, dashboard, knowledge base, skill library, patterns, AI generation and validation, AI evaluation, LINE notifications
-- **P1:** pairwise test design, Playwright script generation, accessibility and PDPA test packs, bug-history analysis
-- **P2:** automated testing in an isolated sandbox, limited to approved targets
-- **Later:** source-code analysis and a local runner that keeps code on the user's machine
+- **P0 (MVP):** AI-first discovery, interactive test selection and the requirement builder; users and projects, requirements with versioning, test cases, manual execution, bugs, dashboard; five-level knowledge base, skill library, patterns, AI generation and validation; learning proposals from user choices; ablation evaluation; LINE notifications
+- **P1:** static source-code analysis (JS/TS, no execution), pairwise test design, Playwright script generation, accessibility and PDPA test packs, learning from test results and bug history
+- **P2:** isolated sandbox design study and proof of concept, with a security and cost gate
+- **Later:** automated testing in the sandbox for users, more languages, a local runner that keeps code on the user's machine
 
 ## Documents
 
-- [Software Requirements Specification v1.1](docs/QA_STUDIO_SRS_v1.0.md) (Thai)
+- [Software Requirements Specification v1.2](docs/QA_STUDIO_SRS_v1.0.md) (Thai)
 - [UI design in Figma](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/): 23 frames at 1440, 768 and 390 px
 
 ---
 
 ## ภาษาไทย
 
-QA STUDIO เป็นเว็บแอปช่วยออกแบบ Test Case ด้วย AI ผู้ใช้เล่าธุรกิจเป็นภาษาธรรมดา ระบบร่าง Requirement และถามในจุดที่ยังไม่ชัด แล้วเสนอ Test Case ให้เลือกหรือขอเพิ่ม ทุกเคสอ้างอิงเทคนิคการทดสอบและแหล่งความรู้ที่ใช้ เช่น ISTQB และ OWASP และต้องผ่านการอนุมัติจาก Owner ก่อนนำไปทดสอบ
+QA STUDIO เป็นเว็บแอปช่วยออกแบบ Test Case ด้วย AI ผู้ใช้เล่าธุรกิจเป็นภาษาธรรมดาโดยไม่ต้องสร้างโปรเจกต์ก่อน AI วิเคราะห์ความเสี่ยงและถามในจุดที่ยังไม่ชัด เสนอ Test Case ให้เลือก แก้ไข หรือขอเพิ่ม แล้วสร้าง Requirement จากข้อมูลที่ผู้ใช้ยืนยัน ทุกเคสอ้างอิงเทคนิคการทดสอบและแหล่งความรู้ที่ใช้ เช่น ISTQB และ OWASP และต้องผ่านการอนุมัติจาก Owner ก่อนนำไปทดสอบ
 
 **สถานะ:** อยู่ในขั้นออกแบบและจัดทำ SRS (ธันวาคม 2569) ยังไม่เริ่มพัฒนา เป็น Personal Project ของ DevNest School หลักสูตร AI Driven Fullstack Bootcamp รุ่นที่ 3
 
-- [Software Requirements Specification (SRS) ฉบับ 1.1](docs/QA_STUDIO_SRS_v1.0.md)
+- [Software Requirements Specification (SRS) ฉบับ 1.2](docs/QA_STUDIO_SRS_v1.0.md)
 - [ไฟล์ออกแบบ Figma](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/)
 
 ผู้จัดทำ: พลาธิป ปะลาวัน ([Palatip18](https://github.com/Palatip18))
