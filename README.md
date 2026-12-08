@@ -1,2 +1,7 @@
 # QA-STUDIO
-DevNest Personal Project — QA-STUDIO requirements and submission documents
+
+QA-STUDIO เป็น Personal Project สำหรับ DevNest School
+
+## เอกสารส่งงาน
+
+[Software Requirements Specification (SRS) v1.0 — PDF](docs/QA_STUDIO_SRS_v1.0.pdf)
