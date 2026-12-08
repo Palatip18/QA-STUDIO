@@ -2,7 +2,7 @@
 
 **Knowledge-guided AI test design.** Describe your business in plain language; QA STUDIO drafts requirements, asks about what you left out, and proposes test cases. Each case cites the testing technique and source it came from, and nothing is used until a human approves it.
 
-> **Status: design and specification phase (December 2026).** The SRS and the full UI design (23 screens, desktop, tablet and mobile) are done. Implementation has not started yet. Personal project for DevNest School, AI Driven Fullstack Bootcamp #3.
+> **Status: design and specification phase (December 2026).** SRS v1.2 is approved and the Phase 1 scope is frozen. The UI design has 23 screens for desktop, tablet and mobile. Some screens (discovery, test selection and requirement drafting) still show the earlier requirements-first flow and are being updated to the AI-first workflow. Implementation has not started yet. Personal project for DevNest School, AI Driven Fullstack Bootcamp #3.
 
 [ภาษาไทย](#ภาษาไทย) · [SRS v1.2](docs/QA_STUDIO_SRS_v1.0.md) · [Figma design](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/)
 
@@ -30,7 +30,7 @@ QA STUDIO constrains the model instead of trusting it:
 | --- |
 | ![AI evaluation comparing knowledge-guided AI with a baseline prompt](docs/images/ai-evaluation.png) |
 
-All 23 screens, including login, test execution, bug tracking, the pattern library, admin and responsive layouts, are in the [Figma file](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/).
+All 23 screens, including login, test execution, bug tracking, the pattern library, admin and responsive layouts, are in the [Figma file](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/). The screens above and some in Figma still follow the earlier requirements-first flow and are being updated to the AI-first workflow in SRS v1.2.
 
 ## How the AI is guided
 
@@ -61,7 +61,7 @@ Domain packs tell the AI *what* a kind of business usually needs tested and whic
 
 ## Measuring the AI
 
-An ablation study separates what each part adds: a plain prompt, then knowledge, then knowledge and skills, then the full system with patterns. All four groups use the same model, tasks and output schema. The evaluation set has 20 human-reviewed business descriptions across games, e-commerce, authentication and business workflows, each with a scripted answer key for the AI's questions. The graduation release compares the plain prompt with the full system on 10 of these, twice each (40 runs). The portfolio release runs all four groups on all 20, three times each (240 runs). Rule-based checks score every run, and an outside reviewer scores a blinded random sample. The bar: full system coverage at least 10 points above the plain prompt, with a 95% confidence interval above zero and no loss in correctness. Failures get reported too.
+Phase 1 compares a plain prompt with Claude guided by knowledge and skills. Patterns are not part of Phase 1. In Phase 2, an ablation study separates what each part adds: a plain prompt, then knowledge, then knowledge and skills, then the full system with patterns. All four groups use the same model, tasks and output schema. The evaluation set has 20 human-reviewed business descriptions across games, e-commerce, authentication and business workflows, each with a scripted answer key for the AI's questions. Phase 1 runs the plain prompt and the knowledge-and-skills group on 10 of these, twice each (40 runs). Phase 2 runs all four groups on all 20, three times each (240 runs). Rule-based checks score every run, and an outside reviewer scores a blinded random sample. The bar: guided coverage at least 10 points above the plain prompt, with a 95% confidence interval above zero and no loss in correctness. Failures get reported too.
 
 | Metric | Target |
 | --- | --- |
@@ -93,7 +93,7 @@ These are targets from the SRS. Results will be published here once the system i
 
 - Role and project isolation are enforced in the backend. Admins cannot read private projects automatically.
 - Secrets stay on the server. Uploads are type- and size-checked and stored privately, with short-lived signed URLs.
-- The MVP accepts no source code. Phase 1 adds static analysis of JavaScript/TypeScript uploads: hardened unzip, secret redaction and parsing only, with nothing installed, built or run. Running code is limited to a separate-account microVM sandbox in phase 2, and only after a security go/no-go gate.
+- Phase 1 accepts no source code. Phase 2 adds static analysis of JavaScript/TypeScript uploads: hardened unzip, secret redaction and parsing only, with nothing installed, built or run. Phase 2 also builds a sandbox proof of concept in a separate cloud account (microVM). Users can run code there only in Phase 3, after it passes a security gate.
 - AI requests have token and budget limits, and every AI call records the model, requirement, knowledge, skill and pattern versions it used.
 
 ## Roadmap
@@ -101,8 +101,8 @@ These are targets from the SRS. Results will be published here once the system i
 Delivery is split into three phases. The scope of Phase 1 is frozen (SRS section 13).
 
 - **Phase 1, graduation project (due 28 Dec 2026):** the AI-first loop from business description to discovery, test selection, requirement builder and approved test cases, then manual execution, bugs and dashboard. Also general and e-commerce knowledge with core test-design skills, output validation, logging of user choices for later learning, Claude, R2 and LINE integrations, and a baseline-vs-full AI evaluation.
-- **Phase 2, portfolio (January 2027):** the pattern library and applicability checks, learning proposals, the four-group ablation study, static source-code analysis (JS/TS, no execution), pairwise design, Playwright script generation, accessibility and PDPA packs, and the sandbox design study with a proof of concept in a separate account, not open to users.
-- **Phase 3, commercial:** opening the sandbox to users once it passes a security and cost gate, then automated testing, more languages, a local runner and support for other AI providers.
+- **Phase 2, portfolio (January 2027):** the pattern library and applicability checks, learning proposals, the four-group ablation study, static source-code analysis (JS/TS, no execution), pairwise design, Playwright script generation, accessibility and PDPA packs, and the sandbox design study and proof of concept in a separate account, not open to users.
+- **Phase 3, commercial:** opening the sandbox to users after it passes the security gate, then automated testing, more languages, a local runner and support for other AI providers.
 
 ## Documents
 
@@ -118,6 +118,6 @@ QA STUDIO เป็นเว็บแอปช่วยออกแบบ Test C
 **สถานะ:** อยู่ในขั้นออกแบบและจัดทำ SRS (ธันวาคม 2569) ยังไม่เริ่มพัฒนา เป็น Personal Project ของ DevNest School หลักสูตร AI Driven Fullstack Bootcamp รุ่นที่ 3
 
 - [Software Requirements Specification (SRS) ฉบับ 1.2](docs/QA_STUDIO_SRS_v1.0.md)
-- [ไฟล์ออกแบบ Figma](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/)
+- [ไฟล์ออกแบบ Figma](https://www.figma.com/design/QTY93GMQ5xp1OkiKjV4hOk/) (บางหน้าจอยังรอปรับให้ตรงกับ AI-first Workflow)
 
 ผู้จัดทำ: พลาธิป ปะลาวัน ([Palatip18](https://github.com/Palatip18))
