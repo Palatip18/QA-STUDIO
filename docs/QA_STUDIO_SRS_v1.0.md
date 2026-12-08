@@ -20,7 +20,7 @@ AI Driven Fullstack Bootcamp รุ่นที่ 3
 | --- | --- | --- |
 | 1.0 | 6 ธ.ค. 2569 | ฉบับเสนอขออนุมัติ |
 | 1.1 | 8 ธ.ค. 2569 | เพิ่มแหล่งความรู้ด้านความปลอดภัย คุณภาพ และ Domain Knowledge Pack (K04–K11, D01–D02) พร้อมตารางเกณฑ์การคัดเลือก (FR-07.03); เพิ่ม Skill จาก ISTQB CTFL §4.3–4.5, §5.2 และ CTAL-TA §3.1.2; เพิ่ม FR-07.07–07.08, FR-08.06, FR-09.06, FR-12.08, BR-51–53 และขยายชุดประเมินในหัวข้อ 11.1 |
-| 1.2 | 8 ธ.ค. 2569 | เปลี่ยนเป็น AI-First Workflow: เริ่มจากคำอธิบายธุรกิจโดยไม่ต้องสร้าง Project/Requirement ก่อน; เพิ่ม FR-20 AI Discovery, FR-21 Interactive Test Selection, FR-22 Requirement Builder (P0), FR-23 Static Source Code Analysis (P1), FR-24 Isolated Sandbox (P2); เพิ่มระดับความรู้ 5 ระดับ (FR-07.09–07.12), Learning Signals (FR-14.09–14.12), การประเมินแบบ Ablation (FR-15.07–15.10); ปรับ BR-03, BR-10, BR-36 และเพิ่ม BR-54–61; เพิ่ม SEC-19–24, หัวข้อ 1.6, 7.4, 8.3, AC-17–24 และแหล่งอ้างอิงด้านการออกแบบระบบ (R01–R07) |
+| 1.2 | 8 ธ.ค. 2569 | เปลี่ยนเป็น AI-First Workflow: เริ่มจากคำอธิบายธุรกิจโดยไม่ต้องสร้าง Project/Requirement ก่อน; เพิ่ม FR-20 AI Discovery, FR-21 Interactive Test Selection, FR-22 Requirement Builder (P0), FR-23 Static Source Code Analysis (P1), FR-24 Isolated Sandbox (P2); เพิ่มระดับความรู้ 5 ระดับ (FR-07.09–07.12), Learning Signals (FR-14.09–14.12), การประเมินแบบ Ablation (FR-15.07–15.10); ปรับ BR-03, BR-10, BR-36 และเพิ่ม BR-54–61; เพิ่ม SEC-19–24, หัวข้อ 1.6, 7.4, 8.3, AC-17–24 และแหล่งอ้างอิงด้านการออกแบบระบบ (R01–R07); บันทึกการตัดสินใจของ Owner (1.6) และเพิ่มแผนส่งมอบ 3 Phase กับ Scope Freeze (หัวข้อ 13) |
 
 ## Executive Summary
 
@@ -48,6 +48,7 @@ QA STUDIO เป็นเว็บแอปพลิเคชันที่ช�
 | 10 | ข้อกำหนดคุณภาพและเกณฑ์ตรวจรับ | 18 |
 | 11 | การประเมิน AI และเกณฑ์ส่งมอบ | 19 |
 | 12 | แนวทางต่อยอดและแหล่งอ้างอิง | 20 |
+| 13 | แผนส่งมอบและ Scope Freeze | 21 |
 
 ## 1. Background, Objectives & Scope
 
@@ -84,7 +85,7 @@ ISTQB [K01, K02] มาจัดทำเป็น Knowledge Base และ Skil
 
 | ระดับ | ขอบเขต |
 | --- | --- |
-| P0 — MVP | AI-First Workflow (AI Discovery, Interactive Test Selection, Requirement Builder),<br>การจัดการผู้ใช้และโปรเจกต์ (รวม Draft Project อัตโนมัติ), Requirement และ Version, Test<br>Case, การทดสอบด้วยตนเอง, Bug และ Dashboard; Knowledge Base 5 ระดับ, Skill Library,<br>Knowledge Selection, Test Pattern, Applicability, AI Generation/Validation; การเก็บ<br>Learning Signals และข้อเสนอปรับปรุงจากการเลือก/แก้ไข/ปฏิเสธ; AI Evaluation แบบ<br>Ablation; Claude, R2, LINE และความปลอดภัยพื้นฐาน |
+| P0 — MVP | AI-First Workflow (AI Discovery, Interactive Test Selection, Requirement Builder),<br>การจัดการผู้ใช้และโปรเจกต์ (รวม Draft Project อัตโนมัติ), Requirement และ Version, Test<br>Case, การทดสอบด้วยตนเอง, Bug และ Dashboard; Knowledge Base 5 ระดับ, Skill Library,<br>Knowledge Selection, Test Pattern, Applicability, AI Generation/Validation; การเก็บ<br>Learning Signals และข้อเสนอปรับปรุงจากการเลือก/แก้ไข/ปฏิเสธ; AI Evaluation (Baseline<br>เทียบ Full แล้วขยายเป็น Ablation); Claude, R2, LINE และความปลอดภัยพื้นฐาน |
 | P1 — Optional | Static Source Code Analysis (JavaScript/TypeScript, ไม่รัน Code), Pairwise Testing,<br>AI Playwright Script Generation, ข้อเสนอปรับปรุงจากผลการทดสอบและ Bug History,<br>ชุดความรู้ด้านการเข้าถึงและ PDPA |
 | P2 — Optional | Isolated Sandbox: Design Study และ Proof of Concept ในบัญชีคลาวด์ที่แยกจาก Production;<br>ส่งมอบเป็นเอกสารและผลทดสอบ Gate (หัวข้อ 7.4); การเปิดให้ผู้ใช้รัน Automated Testing (FR-19) ทำหลัง<br>ผ่าน Gate และถือเป็นงานหลัง MVP |
 | Future — นอกขอบเขต MVP | Local Runner, Static Analysis ภาษาอื่น, การตรวจสอบความปลอดภัยขั้นสูง และการ<br>รองรับ AI หลาย Provider |
@@ -92,6 +93,9 @@ ISTQB [K01, K02] มาจัดทำเป็น Knowledge Base และ Skil
 MVP (P0) รองรับการทดสอบด้วยข้อมูลจำลองหรือข้อมูลสาธารณะที่ได้รับอนุญาต ไม่รับ Source Code และไม่รัน Script
 ที่ส่งมาจากภายนอก P1 รับ Source Code เพื่อวิเคราะห์แบบ Static เท่านั้น ส่วนการรัน Code ทำได้เฉพาะใน Sandbox
 ของ P2 หลังผ่าน Gate ระบบจึงยังไม่รองรับการประมวลผลข้อมูลลับขององค์กร
+
+ระดับ P0/P1/P2 บอกความสำคัญ ส่วนลำดับการส่งมอบแบ่งเป็น 3 Phase ตามหัวข้อ 13: Phase 1 ส่งมอบแกนของ P0 ตาม
+Scope Freeze ภายใน 28 ธ.ค. 2569 และ P0 ส่วนที่เหลือส่งใน Phase 2
 
 ### 1.4 Workflow หลัก (AI-First)
 
@@ -121,7 +125,7 @@ MVP (P0) รองรับการทดสอบด้วยข้อมู�
 | Learning Signal | การกระทำของผู้ใช้และผลการทดสอบที่ระบบเก็บไว้วิเคราะห์ เช่น เลือก แก้ไข ปฏิเสธ PASS/FAIL |
 | Code Fact | ข้อมูลที่สกัดจาก Source Code แบบ Static พร้อมไฟล์และบรรทัดที่มา มีสถานะเป็น Assumption |
 
-### 1.6 การประเมินขอบเขตและข้อเสนอให้ Owner พิจารณา
+### 1.6 การประเมินขอบเขตและการตัดสินใจของ Owner
 
 | ประเด็น | ข้อเสนอ | เหตุผล |
 | --- | --- | --- |
@@ -130,12 +134,12 @@ MVP (P0) รองรับการทดสอบด้วยข้อมู�
 | Static Source Code Analysis | P1 (เริ่ม JavaScript/TypeScript) | ต้องมี Parser, Secret Scanning, การตรวจไฟล์บีบอัด และ Worker แยก เพิ่มงานและพื้นผิวการ<br>โจมตีมาก ทำหลัง P0 เสถียรจึงคุ้มกว่า; ไม่รัน Code จึงไม่ต้องรอ Sandbox |
 | Isolated Sandbox | P2 = Design Study + PoC; ไม่เปิดให้ผู้ใช้จนผ่าน Gate | การรัน Code ที่ไม่น่าเชื่อถือมีความเสี่ยงสูงสุดของระบบ ต้องใช้โครงสร้างพื้นฐานแยกและมีค่า<br>ใช้จ่ายต่อเนื่อง ไม่เหมาะกับกรอบเวลา MVP ของผู้พัฒนาคนเดียว (รายละเอียดหัวข้อ 7.4) |
 | Continuous Learning | P0 สำหรับการเลือก/แก้ไข/ปฏิเสธ; P1 สำหรับผลทดสอบและ Bug History | สัญญาณจากการเลือกเกิดทันทีและมีปริมาณพอ ส่วนผลทดสอบต้องสะสมนานจึงจะสรุปได้ |
-| AI Evaluation แบบ Ablation | P0 (4 กลุ่ม) | เป็นหลักฐานเดียวที่พิสูจน์คุณค่าของ Knowledge Base; หากงบ API จำกัด ลดเหลือ 2 กลุ่ม<br>(Baseline, Full) ได้โดยต้องระบุในรายงาน |
+| AI Evaluation | Phase 1: Baseline เทียบ Full; Phase 2: Ablation 4 กลุ่ม | เป็นหลักฐานที่วัดคุณค่าของ Knowledge Base; Baseline เทียบ Full ตอบคำถามหลักได้ในเวลาและ<br>งบของโปรเจกต์จบ ส่วน Ablation แยกผลของแต่ละส่วนสำหรับ Portfolio |
 
-ประเด็นที่ Owner ต้องตัดสินใจ: (1) ยืนยันให้ Static Code Analysis เป็น P1 ไม่ใช่ P0 (2) ยืนยันว่า P2 Sandbox
-ส่งมอบเป็น Design Study และ PoC โดยยังไม่เปิดให้ผู้ใช้ (3) งบ API สำหรับการประเมิน 4 กลุ่ม (4) ระยะเวลาเก็บ
-Draft Project ที่ไม่ได้ใช้งาน (BR-61 ใช้ 30 วันเป็นค่าเริ่มต้นจนกว่า Owner ยืนยัน) (5) ผู้ประเมินภายนอกสำหรับการให้
-คะแนนแบบ Blind (FR-15.08)
+การตัดสินใจของ Owner (8 ธ.ค. 2569): (1) Static Code Analysis เป็น P1 (2) Sandbox เป็น P2 เฉพาะ Design Study
+และ PoC ยังไม่เปิดให้ผู้ใช้ (3) AI Evaluation ของโปรเจกต์จบใช้ Baseline เทียบ Full โดยลดจำนวนรอบให้เหมาะกับเวลา
+และงบ (หัวข้อ 11.1) (4) Draft Project ที่ไม่ใช้งาน 30 วันถูก Archive โดยไม่ลบถาวร (BR-61) (5) ผู้ประเมินภายนอกคือ
+อาจารย์หรือเพื่อนที่มีความรู้ด้าน QA ซึ่ง Owner เป็นผู้ประสาน
 
 ## 2. Target Users & System Roles
 
@@ -378,8 +382,8 @@ P1: FR-14.07 วิเคราะห์ Bug History เพื่อเสนอ
 | FR-15.04 | Owner ตั้งค่าการประเมิน AI ใน Project ภายในขอบเขตที่ระบบอนุญาต และระบบบันทึกรุ่นโมเดล การ<br>ตั้งค่า และ Version ของ Skill |
 | FR-15.05 | แสดง Correctness, Coverage และ Traceability พร้อมประเมิน Selection และ Applicability แยก<br>กัน |
 | FR-15.06 | เก็บผลการประเมินย้อนหลัง โดย Owner จัดการการประเมินใน Project และ Member อ่านผลได้ตาม<br>สิทธิ์ |
-| FR-15.07 | ทดลองแบบ Ablation 4 กลุ่ม: Baseline, +Knowledge, +Knowledge+Skill และ Full (+Pattern) ด้วยโมเดล<br>โจทย์ และ Output Schema เดียวกัน |
-| FR-15.08 | ตรวจตามกฎอัตโนมัติทุกผลลัพธ์ และผู้ประเมินอย่างน้อย 1 คนที่ไม่ใช่ผู้พัฒนาให้คะแนนตัวอย่างสุ่มที่ปิดชื่อ<br>กลุ่มแล้ว ตามเกณฑ์ที่กำหนดก่อนทดลอง |
+| FR-15.07 | (Phase 2) ทดลองแบบ Ablation 4 กลุ่ม: Baseline, +Knowledge, +Knowledge+Skill และ Full (+Pattern) ด้วยโมเดล<br>โจทย์ และ Output Schema เดียวกัน |
+| FR-15.08 | ตรวจตามกฎอัตโนมัติทุกผลลัพธ์ และผู้ประเมินอย่างน้อย 1 คนที่ไม่ใช่ผู้พัฒนา (อาจารย์หรือเพื่อนที่มีความรู้ด้าน<br>QA) ให้คะแนนตัวอย่างสุ่มที่ปิดชื่อกลุ่มแล้ว ตามเกณฑ์ที่กำหนดก่อนทดลอง |
 | FR-15.09 | รายงานผลต่างแบบจับคู่ต่อโจทย์ พร้อมช่วงความเชื่อมั่น 95% และผลที่ไม่ผ่าน |
 | FR-15.10 | ประเมิน Discovery แยก: อัตรา Business Rule ที่ไม่มีที่มา และสัดส่วนข้อมูลที่ขาดซึ่ง AI ถามได้ถูกต้อง |
 
@@ -704,7 +708,7 @@ Completed; Failed หรือ Rejected (ไฟล์ไม่ผ่าน SEC-1
 | BR-58 | Learning Signal ไม่เปลี่ยน Knowledge, Skill หรือ Pattern โดยตรง ทุกการเปลี่ยนต้องผ่าน FR-14.11 |
 | BR-59 | Test Case Candidate ไม่ใช่ Test Case อนุมัติหรือ Execute ไม่ได้; Candidate ที่ไม่มี Requirement รองรับ<br>ต้องถามเพิ่มหรือตัดออก |
 | BR-60 | Code ของผู้ใช้รันได้เฉพาะใน Isolated Sandbox ที่ผ่าน Go/No-Go Gate (หัวข้อ 7.4) ห้ามรันบน Backend<br>หรือ Code Analysis Worker |
-| BR-61 | Draft Project ที่ไม่มีการใช้งาน 30 วันถูก Archive อัตโนมัติ โดยแจ้ง Owner ล่วงหน้า 7 วัน |
+| BR-61 | Draft Project ที่ไม่มีการใช้งาน 30 วันถูก Archive อัตโนมัติโดยไม่ลบถาวร และแจ้ง Owner ล่วงหน้า 7 วัน |
 
 ### 6.7 การจัดการ Test Pattern
 
@@ -929,14 +933,17 @@ Injection ผ่านคำอธิบายธุรกิจ, (P1) Zip Bomb,
 ## 11. AI Evaluation & เกณฑ์พร้อมส่งมอบ
 
 ใช้ชุดข้อมูลอ้างอิงที่มนุษย์ตรวจสอบแล้ว ร่วมกับการตรวจตามกฎและการตรวจผลโดยมนุษย์ เปรียบเทียบ Claude ที่
-ใช้ Prompt ทั่วไปกับ Claude ที่ได้รับ Knowledge, Skill และ Pattern ของระบบ โดยใช้รุ่นโมเดล โจทย์ และรูปแบบ
+ใช้ Prompt ทั่วไปกับ Claude ที่ได้รับ Knowledge, Skill และ (Phase 2) Pattern ของระบบ โดยใช้รุ่นโมเดล โจทย์ และรูปแบบ
 ผลลัพธ์เดียวกัน เก็บผลทั้งที่สำเร็จและไม่สำเร็จ และแยกชุดประเมินออกจากชุดที่ใช้ปรับปรุงระบบ
 
 (v1.2) สมมติฐาน: Knowledge Base, Skill Library และ Pattern ทำให้ Test Case ครอบคลุมขึ้นโดยความถูกต้องไม่ลดลง
-ทดสอบแบบ Ablation 4 กลุ่ม (FR-15.07) เพื่อแยกผลของแต่ละส่วน: Baseline (Prompt ทั่วไป), +Knowledge,
-+Knowledge+Skill และ Full (+Pattern) ผู้ประเมินให้คะแนนโดยไม่ทราบกลุ่ม (FR-15.08) ถือว่าสำเร็จเมื่อ Full มี
+Phase 1 เปรียบเทียบ Baseline (Prompt ทั่วไป) กับ Full ของ Phase 1 คือ Knowledge + Skill (ตรงกับกลุ่ม
++Knowledge+Skill ใน Ablation จึงเทียบกับผล Phase 2 ได้) ส่วน Phase 2 ขยายเป็น
+Ablation 4 กลุ่ม (FR-15.07): Baseline, +Knowledge, +Knowledge+Skill และ Full (+Pattern) เพื่อแยกผลของแต่ละ
+ส่วน ผู้ประเมินให้คะแนนโดยไม่ทราบกลุ่ม (FR-15.08) ถือว่าสำเร็จเมื่อ Full มี
 Scenario Coverage สูงกว่า Baseline อย่างน้อย 10 จุดเปอร์เซ็นต์ ช่วงความเชื่อมั่น 95% ของผลต่างแบบจับคู่ไม่คร่อม 0
-และ Correctness ไม่ต่ำกว่า Baseline หากไม่ผ่านต้องรายงานตามจริง (BR-49)
+และ Correctness ไม่ต่ำกว่า Baseline หากไม่ผ่านต้องรายงานตามจริง (BR-49) ผล Phase 1 มีเพียง 10 คู่โจทย์ จึงรายงาน
+เป็นผลเบื้องต้นพร้อมช่วงความเชื่อมั่นตามจริง
 
 | Metric | วิธีวัด / เป้าหมาย |
 | --- | --- |
@@ -953,16 +960,17 @@ Scenario Coverage สูงกว่า Baseline อย่างน้อย 10 
 | Clarification Recall | ข้อมูลที่ขาดซึ่ง AI ถามได้ / ข้อมูลที่ขาดทั้งหมดในโจทย์ ≥80% |
 
 เปรียบเทียบ Correctness, Coverage, Traceability, Cost และ Latency ระหว่างทุกกลุ่ม ส่วน Selection และ
-Applicability ประเมินเฉพาะ Knowledge-Guided AI
+Applicability ประเมินเฉพาะ Knowledge-Guided AI โดย Applicability Accuracy เริ่มวัดใน Phase 2 เมื่อมี Pattern
 
 ### 11.1 ชุดข้อมูลอ้างอิงและแผนประเมิน
 
 (v1.2) ชุดประเมินประกอบด้วย 20 โจทย์คำอธิบายธุรกิจจาก Game, E-commerce, Authentication และ Business
 Workflow อย่างละ 5 โจทย์ แต่ละโจทย์มี Confirmed Fact, Requirement และ Test Case อ้างอิงที่มนุษย์ตรวจแล้ว และ
 ระบุข้อมูลที่จงใจละไว้เพื่อวัด Clarification Recall พร้อมชุดคำตอบที่กำหนดไว้ล่วงหน้าเพื่อตอบคำถามของ AI แทน
-ผู้ใช้ ทำให้ทุกกลุ่มได้ข้อมูลเดียวกันและทำซ้ำได้ ทดลอง 4 กลุ่ม × 20 โจทย์ × 3 รอบ = 240 Workflows; กลุ่มที่ไม่มี
-Domain Pack (Game, Business Workflow) ใช้ตรวจ FR-07.12 หากงบ API ไม่พอ ลดเป็น Baseline กับ Full (120
-Workflows) และระบุในรายงาน
+ผู้ใช้ ทำให้ทุกกลุ่มได้ข้อมูลเดียวกันและทำซ้ำได้ Phase 1 ใช้ 10 โจทย์จากชุดนี้ (ทุกกลุ่มธุรกิจ อย่างน้อย 2 โจทย์ต่อกลุ่ม) ×
+Baseline กับ Full × 2 รอบ = 40 Workflows; Phase 2 ใช้ครบ 20 โจทย์ × 4 กลุ่ม × 3 รอบ = 240 Workflows; กลุ่มที่
+ไม่มี Domain Pack (Game, Business Workflow) ใช้ตรวจ FR-07.12 ทั้งสอง Phase บันทึกค่าใช้จ่ายจริงและระบุจำนวน
+รอบในรายงาน
 
 (v1.1) แต่ละโจทย์ระบุกรณีอ้างอิงจาก Domain Pack (D01–D02) และกรณีด้านความปลอดภัย (K04–K06) ที่ควร
 ต้องมี เพื่อวัด Scenario Coverage ให้ครอบคลุมเรื่องที่ ISTQB ไม่ได้กำหนด และมีอย่างน้อย 2 โจทย์ที่ฝังข้อความ
@@ -971,10 +979,11 @@ Prompt Injection ในเอกสาร Requirement เพื่อทดส�
 
 ### 11.2 เกณฑ์พร้อมส่งมอบ
 
-ระบบต้องทำงานครบตามขอบเขต P0 รวม AI-First Workflow (FR-20–22) และเชื่อมต่อบริการภายนอกทั้งสามได้จริง
-มีผลประเมิน AI ตามหัวข้อ 11 (4 กลุ่ม หรือ Baseline กับ Full ตามงบที่ Owner อนุมัติ) ผลทดสอบความ
+Phase 1 (28 ธ.ค. 2569): ระบบต้องทำงานครบตาม Scope Freeze ของ Phase 1 (หัวข้อ 13.2) รวม AI-First Workflow
+(FR-20–22) ผ่านข้อกำหนด DevNest (หัวข้อ 13.1) เชื่อมต่อบริการภายนอกทั้งสามได้จริง มีผลประเมิน Baseline เทียบ
+Full ตามหัวข้อ 11.1 ผลทดสอบความ
 ปลอดภัยและ Responsive Design พร้อม Swagger และ README และไม่มีข้อบกพร่องระดับ Critical หรือ High ที่
-ทราบและยังไม่ได้แก้ไข ส่วน P1/P2 ไม่ใช่ข้อบังคับของ MVP
+ทราบและยังไม่ได้แก้ไข Phase 2 ต้องครบ P0 ทั้งหมดพร้อมผล Ablation ส่วน P1/P2 ส่งตามแผนในหัวข้อ 13
 
 ## 12. Future Development & References
 
@@ -1035,3 +1044,95 @@ Cloudflare Containers — https://developers.cloudflare.com/containers/pricing/
 [R07] Static Analysis และ Secret Scanning: ast-grep — https://ast-grep.github.io/ ; tree-sitter — https://tree-sitter.github.io/ ;
 gitleaks — https://github.com/gitleaks/gitleaks ; Semgrep Licensing — https://semgrep.dev/docs/licensing ;
 CodeQL CLI License — https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md
+
+## 13. Delivery Roadmap & Scope Freeze
+
+หลักการ: คง Product Vision และ Requirement ทั้งหมดในเอกสารนี้ ไม่เพิ่ม Requirement ใหม่ หัวข้อนี้กำหนดเพียงว่า
+Requirement ใดส่งมอบใน Phase ใด
+
+### 13.1 ข้อกำหนด DevNest ที่ Phase 1 ต้องผ่าน
+
+ตามเอกสารข้อกำหนด Personal Project และรายละเอียดการสอบ (ตรวจ 8 ธ.ค. 2569)
+
+| ข้อกำหนด | Requirement ที่รองรับ |
+| --- | --- |
+| Next.js, NestJS, Prisma, Tailwind, React Hook Form + Zod, Swagger, Git + GitHub | หัวข้อ 8 |
+| สมัคร เข้าสู่ระบบ Session/Token, Protected Routes และอย่างน้อย 2 Role | FR-01, SEC-01–04 (Admin/User และ<br>Owner/Member) |
+| CRUD, แก้ไข/ลบพร้อม Cascade หรือ Soft Delete, Pagination | FR-02–06, หัวข้อ 6.5 |
+| อย่างน้อย 2 ชุดข้อมูลนอกเหนือ Auth ที่สัมพันธ์กันและมี Status เปลี่ยนตาม Flow | Project → Requirement → Test Case →<br>Execution → Bug และ Discovery/Candidate<br>(หัวข้อ 6.4) |
+| อย่างน้อย 2 Core Feature นอกเหนือ Auth | AI-First Workflow (FR-20–22), Test Execution<br>และ Bug (FR-05–06) |
+| บริการภายนอกอย่างน้อย 3 ราย ต่างประเภทกัน | Claude API (AI), Cloudflare R2 (File Storage),<br>LINE (Social Login และ Notification) |
+| สอบ Coding และตอบคำถามเรื่องโค้ด การเชื่อม API และเหตุผลการออกแบบ (28 ธ.ค. 2569) | หลักการ Explainability ในหัวข้อ 13.3 |
+
+ข้อที่ต้องยืนยันกับ TA ก่อนเริ่มพัฒนา: ข้อกำหนดระบุว่าบริการที่สอนในหลักสูตรไม่นับเป็น Third-party ต้องยืนยันว่า
+Claude API, R2 และ LINE นับได้ทั้งสามราย ภายใน 17 ธ.ค. 2569 หากรายใดนับไม่ได้ Owner เลือกบริการทดแทนประเภท
+เดียวกันก่อนเริ่มพัฒนา ตามการควบคุม Scope ในหัวข้อ 13.6
+
+### 13.2 Scope Freeze — Phase 1: Graduation Project (ส่งมอบ 28 ธ.ค. 2569)
+
+เป้าหมาย: ระบบที่ทำงานได้จริงตั้งแต่เล่าธุรกิจจนถึงทดสอบและติดตาม Bug โดยรักษาหัวใจของ AI-First Workflow และ
+Owner อธิบายได้ทุกส่วน
+
+| กลุ่ม | Must (ต้องมีวันส่ง) | Should (ทำเมื่อ Must เสร็จ มิฉะนั้นย้ายไป Phase 2) |
+| --- | --- | --- |
+| ผู้ใช้และโปรเจกต์ | FR-01.01–01.04, 01.06–01.07; FR-02.01–02.07 (ผู้ใช้ทิ้ง Draft Project<br>เองได้) | FR-01.05; Archive อัตโนมัติตาม BR-61 |
+| AI-First Workflow | FR-20.01 (ข้อความ), FR-20.02–20.05, 20.07–20.09; FR-20.06 เฉพาะ Knowledge และ Skill;<br>FR-21.01–21.05, 21.07–21.08; FR-22.01–22.05 | FR-20.01 (เอกสาร), FR-21.06, FR-22.06 |
+| Requirement และ Test Case | FR-03.01–03.03, 03.05–03.07, 03.09; FR-04.01–04.08 | FR-03.04 (นำเข้าไฟล์), FR-03.08 |
+| ทดสอบและ Bug | FR-05.01–05.07; FR-06.01–06.09 | – |
+| Knowledge และ Skill | FR-07.01–07.02, 07.07–07.08, FR-07.09 (Field Tier), FR-07.11, FR-07.12 เฉพาะ<br>การทำงานต่อพร้อมคำเตือน (ข้อมูลตั้งต้น General K01–K08 และ Domain<br>D01–D02 นำเข้าด้วย Seed Script ในสถานะอนุมัติ); FR-08.01–08.03,<br>08.05–08.06 (Skill P0 ในหัวข้อ 4.1); FR-09.01–09.06 | FR-07.03–07.06, FR-08.04 (หน้าจอ<br>อนุมัติและ Version); FR-07.10 (Project<br>Knowledge นอกเหนือ Confirmed Fact) |
+| AI Generation และ Validation | FR-12.01–12.08 (ไม่รวม Pattern); FR-13.01–13.07 | – |
+| Learning และ Evaluation | FR-14.09; ประเมิน Baseline เทียบ Full ด้วย Script และรายงาน: FR-15.01 (ชุด<br>โจทย์เก็บใน Repository), FR-15.02–15.03, 15.08–15.09 | FR-15.05–15.06, FR-16.06 (หน้าจอผล<br>ประเมินในระบบ), FR-15.10 |
+| Dashboard และบริการภายนอก | FR-16.01–16.04, 16.07; FR-17.01–17.07 | FR-17.08–17.09 |
+| ความปลอดภัยและคุณภาพ | SEC-01–18, SEC-21, SEC-24 (ส่วนที่เกี่ยวกับ Phase 1); NFR-01–34 (ยกเว้น<br>การทดสอบโหลด), NFR-36; AC-01–12, AC-13–16 ยกเว้นส่วน Pattern, AC-17–19,<br>AC-20 ยกเว้นการแก้ Fact หลังอนุมัติ, AC-21 ยกเว้นการร่าง Domain<br>Knowledge; หัวข้อ 10.2 ยกเว้น P1/P2 และ Shared Pattern; ส่วนการตั้งค่า<br>AI ของ Owner ใน AC-01–03, SEC-02 และ 10.2 ทดสอบเมื่อมี FR-15.04 | การทดสอบโหลดใน NFR-01–06 (10<br>ผู้ใช้พร้อมกัน, ข้อมูล 1,000 รายการ) |
+
+ไม่อยู่ใน Phase 1: FR-10, FR-11, FR-14.01–14.08, FR-14.10–14.12, FR-15.04, FR-15.07, FR-16.05, FR-18,
+FR-19, FR-23, FR-24, Feature Knowledge ที่ยังไม่มีข้อมูลตั้งต้น และกฎที่ใช้กับ Pattern (BR-33–34, BR-40–46) ระบบยังเก็บ Field Tier และ Learning Signal
+ไว้ตั้งแต่ Phase 1 เพื่อไม่ต้องย้ายข้อมูลใน Phase 2
+
+กำหนดการ Phase 1
+
+| วันที่ | ผลงาน |
+| --- | --- |
+| 8 ธ.ค. | SRS v1.2 อนุมัติและ Scope Freeze |
+| 11 ธ.ค. | ER Diagram ครอบคลุม Entity ใหม่ของ v1.2 (Discovery Session, Confirmed Fact, Test Case<br>Candidate, Learning Signal และ Tier ของ Knowledge) |
+| 15 ธ.ค. | Figma ปรับหน้าจอ Discovery, Selection และ Requirement Builder ให้ตรง AI-First Workflow |
+| 15–17 ธ.ค. | เตรียม 10 โจทย์ประเมินพร้อมคำตอบอ้างอิงและชุดคำตอบคำถาม, นัดผู้ประเมินภายนอก และยืนยัน<br>Third-party กับ TA (ไม่ใช่งานพัฒนา) |
+| 18 ธ.ค. | เริ่มพัฒนา |
+| 21 ธ.ค. (Progress 1) | Auth (Email และ LINE Login), Role, Project/Draft Project, Prisma Schema, Swagger,<br>Seed Knowledge/Skill และ Deploy ได้ |
+| 23 ธ.ค. (Progress 2) | Discovery → Confirmed Fact → Candidate → Selection → Requirement Builder → อนุมัติ → Test<br>Case พร้อม Validation และการเชื่อม Claude |
+| 25 ธ.ค. (Progress 3) | Execution, Bug, หลักฐานบน R2, แจ้งเตือน LINE, Dashboard และ Responsive |
+| 26–27 ธ.ค. | ประเมิน Baseline เทียบ Full และส่งตัวอย่างให้ผู้ประเมินภายนอก, ทดสอบความปลอดภัย, README, ซ้อม<br>อธิบายโค้ดและเตรียมสอบ Coding, หยุดเพิ่มฟีเจอร์ |
+| 28 ธ.ค. | สอบ Project |
+
+### 13.3 หลักการ Explainability สำหรับ Phase 1
+
+ไม่มี Worker, Queue หรือ Sandbox ใน Phase 1; การเลือกความรู้ใช้ Metadata และกฎที่อ่านได้ก่อนให้ AI ประเมิน; Prompt,
+Output Schema และกฎ Validation เก็บใน Repository; ทุกการเรียก AI ผ่าน Adapter เดียว และ Business Rule สำคัญ
+(BR-10, BR-15, BR-35, BR-36, BR-54, BR-59) มี Automated Test Owner ต้องอธิบาย Data Flow ตั้งแต่คำอธิบายธุรกิจจน
+ถึง Test Case ได้
+
+### 13.4 Phase 2: Professional Portfolio (มกราคม 2570)
+
+ครบ P0 ที่เหลือ: FR-10, FR-11, FR-14.01–14.06, FR-14.10–14.12, FR-07.12 ส่วนร่างความรู้, FR-15.04, FR-15.07,
+FR-16.05, ส่วน Pattern ของ FR-12.02 และ FR-20.06, รายการ Should ที่ยังไม่ทำ, AC ส่วนที่
+เลื่อนจาก Phase 1 (AC-13–14 ส่วน Pattern, AC-20–21) และ AC-23 พร้อม Ablation 240 Workflows
+
+P1: FR-23 Static Code Analysis พร้อม SEC-19–22, NFR-35, NFR-37 และ AC-22, Pairwise (K11), FR-18 Playwright,
+ชุดความรู้ K09–K10 และ FR-14.07–14.08
+
+P2: FR-24.01–24.07 Design Study และ PoC ในบัญชีแยก พร้อม SEC-23 และ AC-24 โดยยังไม่เปิดให้ผู้ใช้ (FR-24.08)
+
+งานนำเสนอ: Demo ออนไลน์, รายงานผลประเมิน AI และ README ที่อธิบายการตัดสินใจทางเทคนิค
+
+### 13.5 Phase 3: Commercial Product
+
+เปิด Sandbox ให้ผู้ใช้หลังผ่าน Go/No-Go Gate (FR-24.08), FR-19 Automated Testing และแนวทางในหัวข้อ
+12.1 (Local Runner, ภาษาอื่น, การทดสอบความปลอดภัยขั้นสูง, หลาย AI Provider) การทำเชิงพาณิชย์ต้องจัดทำ SRS
+ฉบับใหม่สำหรับเรื่องที่เอกสารนี้ไม่ครอบคลุม เช่น การคิดค่าบริการและข้อตกลงระดับบริการ
+
+### 13.6 การควบคุม Scope
+
+หลัง Merge ฉบับนี้ ขอบเขต Phase 1 ถูก Freeze การเพิ่มหรือเปลี่ยนต้องมีการตัดสินใจของ Owner เป็นลายลักษณ์อักษร
+และย้ายงานขนาดใกล้เคียงกันออกไป Phase ถัดไป การแก้ Bug และการปรับข้อความไม่ถือเป็นการเปลี่ยน Scope หาก
+งาน Must เสี่ยงไม่ทัน ให้ตัดรายการ Should ก่อน แล้วจึงลดความละเอียดของ UI โดยไม่ตัด AI-First Workflow, Validation
+และกฎความปลอดภัย

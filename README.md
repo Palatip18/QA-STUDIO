@@ -61,7 +61,7 @@ Domain packs tell the AI *what* a kind of business usually needs tested and whic
 
 ## Measuring the AI
 
-An ablation study separates what each part adds: a plain prompt, then knowledge, then knowledge and skills, then the full system with patterns. All four groups use the same model, tasks and output schema. The evaluation set has 20 human-reviewed business descriptions across games, e-commerce, authentication and business workflows, each with a scripted answer key for the AI's questions. Each runs three times per group, 240 runs in total. Rule-based checks score every run, and an outside reviewer scores a blinded random sample. The bar: full system coverage at least 10 points above the plain prompt, with a 95% confidence interval above zero and no loss in correctness. Failures get reported too.
+An ablation study separates what each part adds: a plain prompt, then knowledge, then knowledge and skills, then the full system with patterns. All four groups use the same model, tasks and output schema. The evaluation set has 20 human-reviewed business descriptions across games, e-commerce, authentication and business workflows, each with a scripted answer key for the AI's questions. The graduation release compares the plain prompt with the full system on 10 of these, twice each (40 runs). The portfolio release runs all four groups on all 20, three times each (240 runs). Rule-based checks score every run, and an outside reviewer scores a blinded random sample. The bar: full system coverage at least 10 points above the plain prompt, with a 95% confidence interval above zero and no loss in correctness. Failures get reported too.
 
 | Metric | Target |
 | --- | --- |
@@ -98,10 +98,11 @@ These are targets from the SRS. Results will be published here once the system i
 
 ## Roadmap
 
-- **P0 (MVP):** AI-first discovery, interactive test selection and the requirement builder; users and projects, requirements with versioning, test cases, manual execution, bugs, dashboard; five-level knowledge base, skill library, patterns, AI generation and validation; learning proposals from user choices; ablation evaluation; LINE notifications
-- **P1:** static source-code analysis (JS/TS, no execution), pairwise test design, Playwright script generation, accessibility and PDPA test packs, learning from test results and bug history
-- **P2:** isolated sandbox design study and proof of concept, with a security and cost gate
-- **Later:** automated testing in the sandbox for users, more languages, a local runner that keeps code on the user's machine
+Delivery is split into three phases. The scope of Phase 1 is frozen (SRS section 13).
+
+- **Phase 1, graduation project (due 28 Dec 2026):** the AI-first loop from business description to discovery, test selection, requirement builder and approved test cases, then manual execution, bugs and dashboard. Also general and e-commerce knowledge with core test-design skills, output validation, logging of user choices for later learning, Claude, R2 and LINE integrations, and a baseline-vs-full AI evaluation.
+- **Phase 2, portfolio (January 2027):** the pattern library and applicability checks, learning proposals, the four-group ablation study, static source-code analysis (JS/TS, no execution), pairwise design, Playwright script generation, accessibility and PDPA packs, and the sandbox design study with a proof of concept in a separate account, not open to users.
+- **Phase 3, commercial:** opening the sandbox to users once it passes a security and cost gate, then automated testing, more languages, a local runner and support for other AI providers.
 
 ## Documents
 
